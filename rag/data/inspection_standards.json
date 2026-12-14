@@ -1,30 +1,102 @@
 [
   {
     "standard_id": "IRC-SP-35-SEC4",
-    "standard_title": "Indian Roads Congress Guidelines for Bridge Inspection (Section 4: Bearings and Substations)",
-    "trigger_condition": "Differential settlement of piers exceeding 20 mm or angular tilt detected in foundation.",
-    "inspection_protocol": "Immediate visual inspection of elastomeric/pot bearings for shearing, bulging, or unseating. Verify clearance at expansion joints. Deploy level surveying to track 48-hour settlement velocity.",
-    "corrective_actions": "Enforce immediate 30 km/h traffic speed limit and axle-load restrictions. If settlement exceeds 40 mm, prepare hydraulic jacking rigs for temporary pier shoring."
+    "standard_title": "Indian Roads Congress Guidelines for Bridge Inspection (Section 4: Bearings and Substructures)",
+    "severity_tier": "Tier 1 - Routine / Tier 2 - Urgent (20-40 mm)",
+    "trigger_condition": "Differential settlement of intermediate piers between 15 mm and 40 mm, angular foundation tilt, or longitudinal deck-to-pier alignment drift.",
+    "tolerances_and_thresholds": "Alert threshold: 15 mm differential settlement or >0.5% angular bearing rotation. Urgent intervention threshold: >=20 mm vertical settlement or >=1.5% modal frequency drop from undamaged baseline (~3.85 Hz to <=3.78 Hz).",
+    "inspection_protocol": "1. Conduct visual check of elastomeric/pot bearings for shear distortion, bulging, uplift, or unseating.\n2. Measure expansion joint clearance gaps across north and south girders using calibrated feeler/caliper gauges.\n3. Run precision optical/laser level surveying across Pier P1 and Abutments A1/A2 at 24-hour intervals to quantify 48-hour settlement velocity.\n4. Cross-check tilt offset and static DC baseline shift on pier accelerometers.",
+    "corrective_actions": "Enforce immediate 30-40 km/h traffic speed limit and restrict multi-axle freight vehicles (>20 tonnes). Document crack progression with tell-tale crack width gauges. If settlement progresses toward 40 mm, mobilize hydraulic jacking rigs and temporary pier shoring.",
+    "escalation_contacts": "Tier 1/2 Escalation (No public emergency call required): Notify the Jurisdictional Site Bridge Inspection Engineer and Assistant Executive Engineer (NHAI / State PWD Bridge Cell) within 24 hours with level survey logs. Escalate to Tier 3 Emergency Closure immediately if settlement exceeds 40 mm or accelerates."
+  },
+  {
+    "standard_id": "IRC-SP-35-SEC4-CRIT",
+    "standard_title": "IRC-SP-35 Critical Substructure Emergency Protocol (Severe Pier Settlement >= 80 mm)",
+    "severity_tier": "Tier 3 - Critical Emergency",
+    "trigger_condition": "Severe differential pier settlement >= 80 mm (up to 95 mm), continuous box-girder hinge plasticization, or fundamental vertical bending frequency dropping below 3.50 Hz.",
+    "tolerances_and_thresholds": "Critical Failure Limit: >=80 mm settlement, cross-axis lateral coupling surge, or 1st vertical bending frequency <3.50 Hz (>9% global stiffness loss relative to 3.85 Hz baseline).",
+    "inspection_protocol": "1. Do NOT stand under distressed bearings or plasticized girder hinges during live traffic.\n2. Verify bridge closure barricades before close inspection.\n3. Inspect continuous box-girder soffit and pier cross-girder for shear cracking (>0.3 mm crack width), bearing unseating, and hinge rotation.\n4. Conduct emergency geodetic total-station survey and continuous 100 Hz telemetry lock.",
+    "corrective_actions": "IMMEDIATE FULL BRIDGE CLOSURE to all vehicular and pedestrian traffic. Reroute highway freight via designated arterial detours. Design and install emergency steel crib shoring and synchronized hydraulic jacking prior to structural rehabilitation.",
+    "escalation_contacts": "Tier 3 Critical Escalation (IMMEDIATE): 1) Call Executive Engineer / Project Director (NHAI / State PWD Bridge Division) immediately; 2) Dispatch Highway Patrol / Local Traffic Police for immediate bridge closure and traffic diversion; 3) Alert District Disaster Management Authority (DDMA) and Emergency Services (112) if active structural yield or falling concrete threatens road users below."
+  },
+  {
+    "standard_id": "IRC-83-BEARINGS",
+    "standard_title": "IRC:83 (Part II & III) Standard Specifications for Elastomeric, POT & PTFE Bridge Bearings",
+    "severity_tier": "Tier 2 - Urgent",
+    "trigger_condition": "Shear strain distortion, rubber bulging, PTFE slider extrusion, bearing seizure, or uneven load transfer detected via pier-cap sensors.",
+    "tolerances_and_thresholds": "Maximum permissible elastomer shear deflection: 0.5 x effective rubber thickness (te). Maximum allowable rotational lift-off: 0 mm (zero edge decompression permitted under dead load).",
+    "inspection_protocol": "1. Measure vertical thickness on all four corners of each bearing pad under ambient temperature.\n2. Inspect steel laminate bonding for edge delamination, ozone cracking (>2 mm depth), or corrosion on pot containment rings.\n3. Verify PTFE sliding plates are free of debris and excessive lateral slip.\n4. Log ambient deck temperature alongside expansion joint gap to separate thermal cycling from permanent seizure.",
+    "corrective_actions": "Clean sliding surfaces and clear trapped debris around bearing pedestals. Impose heavy-vehicle lane restriction over distressed bearings. Schedule controlled synchronized hydraulic jacking of pier cross-girder under unloaded night closure to realign or replace seized bearings.",
+    "escalation_contacts": "Notify Divisional Structural Maintenance Engineer (PWD/NHAI) and Bridge Bearing Specialist within 24 hours. Dispatch Traffic Control unit only during scheduled night jacking lane closures."
+  },
+  {
+    "standard_id": "IRC-SP-35-SEC5-TILT",
+    "standard_title": "IRC-SP-35 Substructure Foundation Tilt & Transverse Asymmetry Protocol",
+    "severity_tier": "Tier 2 - Urgent / Tier 3 - Critical Emergency",
+    "trigger_condition": "Foundation pad rotation/lifting, torsional mode frequency shift, or persistent asymmetry between north and south transverse accelerometer responses.",
+    "tolerances_and_thresholds": "Tilt tolerance: angular deviation <=1:500 (2 mm/m) for pile/open foundations. Torsional asymmetry >10% between left/right girder sensors triggers urgent geotechnical audit.",
+    "inspection_protocol": "1. Deploy precision inclinometers/tiltmeters on pier shaft and footing cap.\n2. Check riverbed or subsoil interface around pier footing for scour pockets, undermining, or soil liquefaction.\n3. Compare transverse accelerometer PSD peaks across Pier P1 web and deck edges for torsional mode divergence.",
+    "corrective_actions": "Restrict heavy freight to single-lane center-deck travel to reduce torsional eccentric loading. Stabilize subsoil undermining with riprap, sheet piling, or pressure grouting.",
+    "escalation_contacts": "Escalate immediately to Executive Engineer (Geotechnical & Bridge Cell). If active foundation rotation or scour undermining exceeds 1:250 tilt, initiate Tier 3 bridge closure with Traffic Police and Emergency Services (112) standby."
   },
   {
     "standard_id": "IRC-SP-35-SEC7",
-    "standard_title": "Indian Roads Congress Guidelines for Bridge Inspection (Section 7: Concrete Superstructure & Prestressed Girders)",
-    "trigger_condition": "Spalling of concrete cover exceeding 5 m² or exposed prestressing tendons.",
-    "inspection_protocol": "Sound concrete with hammer sounding to map delaminated zones. Inspect exposed prestressing strands for pitting corrosion, wire snap, or carbonation depth.",
-    "corrective_actions": "Erect protective debris netting underneath to prevent falling spall hazard. Clean exposed steel with rust converters and apply polymer-modified structural mortar repair."
+    "standard_title": "Indian Roads Congress Guidelines for Bridge Inspection (Section 7: Concrete Superstructure & Girder Spalling)",
+    "severity_tier": "Tier 2 - Urgent",
+    "trigger_condition": "Concrete cover spalling exceeding 5 m2 (e.g., 12 m2 to 24 m2 soffit spalling), elevated localized kurtosis impulses, or exposed prestressing/rebar steel.",
+    "tolerances_and_thresholds": "Allowable flexural crack width in prestressed concrete: <=0.1 mm (aggressive exposure) / <=0.2 mm (moderate). Spalled cover >=5 m2 or exposed steel section loss >10% triggers mandatory structural load rating review.",
+    "inspection_protocol": "1. Sound girder soffit and webs with hammer tapping or chain drag to map hollow delaminated concrete boundaries.\n2. Measure spall area, depth to reinforcement, and inspect exposed strands/rebar for pitting corrosion or wire fracture.\n3. Perform half-cell potential and carbonation depth testing around spalled mid-span zones (e.g., sensors 12-16).",
+    "corrective_actions": "Install protective steel/HDPE debris catch netting immediately underneath soffit spans if traffic or pedestrians pass below. Grit-blast exposed steel, coat with zinc-rich corrosion inhibitor, and restore section with polymer-modified structural mortar or shotcrete.",
+    "escalation_contacts": "Notify Road & Bridge Maintenance Engineer within 24 hours. Coordinate with Local Municipal Traffic Police for under-bridge lane diversion if falling concrete spall hazard exists over active roadways."
+  },
+  {
+    "standard_id": "IRC-SP-40-REHAB",
+    "standard_title": "IRC:SP:40 Guidelines on Techniques for Strengthening and Rehabilitation of Concrete Bridges",
+    "severity_tier": "Tier 2 - Urgent",
+    "trigger_condition": "Progressive flexural stiffness loss, sustained high-frequency spectral entropy elevation, or severe mid-span soffit degradation (>20 m2 spalling).",
+    "tolerances_and_thresholds": "Ultrasonic Pulse Velocity (UPV) <3.0 km/s indicates doubtful/porous concrete quality requiring epoxy pressure injection and external strengthening.",
+    "inspection_protocol": "1. Run Ultrasonic Pulse Velocity (UPV) grid scanning across degraded box-girder webs and soffit.\n2. Extract limited core samples from non-critical zones to verify residual compressive strength.\n3. Verify bond integrity before installing external CFRP wraps or external post-tensioning.",
+    "corrective_actions": "Inject low-viscosity epoxy resin into cracks >0.2 mm. Apply externally bonded Carbon Fiber Reinforced Polymer (CFRP) laminates or external unbonded tendons to restore design flexural capacity.",
+    "escalation_contacts": "Submit structural rehabilitation dossier to Chief Engineer / Bridge Design Cell (PWD/NHAI) and approve staged lane closures with Highway Traffic Control."
   },
   {
     "standard_id": "FHWA-BIM-CH10",
-    "standard_title": "Federal Highway Administration Bridge Inspector's Manual (Chapter 10: Dynamic Modal Deviations & Tendon Integrity)",
-    "trigger_condition": "Fundamental vertical bending frequency drops by more than 8% from historical baseline.",
-    "inspection_protocol": "Execute non-destructive ultrasonic impact-echo testing on post-tensioning ducts to assess tendon grouting voids and strand continuity. Verify mid-span dead-load sag profile.",
-    "corrective_actions": "Reduce bridge live-load capacity rating by 25%. Place continuous dynamic acoustic emission sensors to monitor ongoing tendon strand fractures."
+    "standard_title": "Federal Highway Administration Bridge Inspector's Reference Manual (Chapter 10: Dynamic Modal Deviations & Stiffness Loss)",
+    "severity_tier": "Tier 3 - Critical Emergency",
+    "trigger_condition": "Fundamental vertical bending frequency drops by more than 8% from baseline (e.g., <=3.54 Hz, breaching 3.50 Hz critical limit) or ARIMA forecasts imminent threshold breach.",
+    "tolerances_and_thresholds": "Warning Threshold: >5% drop in 1st vertical bending frequency (<3.66 Hz). Critical Structural Threshold: >8-9% frequency drop or absolute frequency <3.50 Hz (corresponds to ~18% stiffness EI loss).",
+    "inspection_protocol": "1. Execute non-destructive ultrasonic impact-echo and ground-penetrating radar (GPR) on post-tensioning ducts to detect grouting voids or strand snaps.\n2. Survey mid-span dead-load sag profile against as-built camber.\n3. Inspect primary flexural tension zones and diaphragm connections for brittle shear cracks.",
+    "corrective_actions": "Reduce bridge live-load capacity rating by at least 25% immediately (or close bridge if <3.50 Hz). Deploy continuous acoustic emission sensors and rolling 10-period ARIMA monitoring.",
+    "escalation_contacts": "Tier 3 Escalation: Immediately notify State Bridge Inspection Team Lead / Executive Engineer (NHAI/PWD). If frequency <3.50 Hz is confirmed alongside structural distress, trigger Traffic Police closure and Disaster Management alert."
+  },
+  {
+    "standard_id": "IRC-112-PT",
+    "standard_title": "IRC:112 Code of Practice for Post-Tensioned Concrete Bridges (Tendon Rupture & Anchor Head Failure)",
+    "severity_tier": "Tier 3 - Critical Emergency",
+    "trigger_condition": "Rupture of 2 or more post-tensioning tendons, failure of cable anchor heads, sudden tension loss, or sharp shifts in higher-order bending frequencies.",
+    "tolerances_and_thresholds": "Zero tolerance for active anchor head slippage (>2 mm wedge draw-in) or >=2 ruptured post-tensioning tendons in a main box girder.",
+    "inspection_protocol": "1. Inspect anchorage blisters and end-block recesses for wedge slip, cracked grout caps, rust staining, or concrete bursting cracks.\n2. Use borescope inspection in vented ducts and magnetic flux leakage (MFL) scanning along main span cables.\n3. Check longitudinal deck profile for sudden permanent mid-span deflection increase.",
+    "corrective_actions": "IMMEDIATE EMERGENCY LANE/BRIDGE CLOSURE. Do not permit overloaded or heavy articulated trucks. Relieve dead/live bending stress and install temporary external post-tensioning deviators prior to tendon replacement.",
+    "escalation_contacts": "Tier 3 Critical Emergency: Alert Project Director / Chief Engineer (Bridge Specialist) immediately; deploy Highway Patrol / Traffic Police to close affected spans; notify Emergency Services (112) on precautionary standby for live-span risk."
   },
   {
     "standard_id": "IRC-SP-35-SEC9",
-    "standard_title": "Indian Roads Congress Guidelines for Bridge Inspection (Section 9: Abutments and Geotechnical Hazards)",
-    "trigger_condition": "Abutment displacement, backfill movement, or landslide pressure against wing walls.",
-    "inspection_protocol": "Inspect abutment walls for shear cracking, weep hole drainage blockage, and toe scouring. Measure gap variations at expansion fingers.",
-    "corrective_actions": "Clear drainage channels, clear toe debris, and install soil nailing / micropiles if active slope displacement is observed."
+    "standard_title": "IRC-SP-35 Section 9: Abutments, Pendulum Hinges & Geotechnical Landslide Hazards",
+    "severity_tier": "Tier 3 - Critical Emergency",
+    "trigger_condition": "Abutment wall displacement, embankment slope landslide against wing walls, pendulum hinge disruption, or severe DC axis shift on abutment sensors.",
+    "tolerances_and_thresholds": "Abutment lateral translation >15 mm, expansion joint lock-up (<5 mm residual gap at max summer temp), or any structural hinge pin/bearing fracture.",
+    "inspection_protocol": "1. Inspect abutment breast walls and wing walls for diagonal shear cracking, overturning tilt, and blocked weep hole drainage.\n2. Inspect pendulum hinge pin connections and rotational stops for metal fatigue cracking or concrete crushing.\n3. Survey approach embankment slope for tension cracks, bulging toe, or active landslide slip planes.",
+    "corrective_actions": "Immediately close damaged approach lane or entire bridge if pendulum hinge failure is suspected. Unblock hydrostatic weep holes, install temporary tie-back anchors / micropiles, and stabilize slope with soil nailing.",
+    "escalation_contacts": "Tier 3 Critical Escalation: Notify District Executive Engineer (PWD/NHAI), Geological/Geotechnical Rapid Response Team, and Traffic Police for approach road closure. Alert DDMA / Emergency Services (112) if active landslide threatens bridge collapse or buried motorists."
+  },
+  {
+    "standard_id": "IRC-SP-35-SEC11-SOP",
+    "standard_title": "IRC-SP-35 Emergency Bridge Closure, Traffic Control & Incident Escalation SOP",
+    "severity_tier": "Tier 3 - Critical Emergency",
+    "trigger_condition": "Any CRITICAL_ANOMALY telemetry state (Risk Index >70% and IF Score <0), ARIMA T+1/T+2 breach below 3.50 Hz, or multiple Tier 3 failure indicators active simultaneously.",
+    "tolerances_and_thresholds": "Automated Escalation Trigger: Isolation Forest Risk Index >70% combined with modal frequency <3.50 Hz or >1 critical failure mode.",
+    "inspection_protocol": "1. Verify sensor integrity across primary channels (e.g., CH14, CH15) within 15 minutes to rule out single-sensor cable fault.\n2. Confirm anomaly persistence across 2 consecutive 60-second telemetry windows.\n3. Capture SHAP top channel attribution and ARIMA breach horizon for dispatch briefing.",
+    "corrective_actions": "Step 1: Halt heavy vehicles (>20T) and enforce <=40 km/h speed limit (or full closure if frequency <3.50 Hz).\nStep 2: Erect physical approach barricades 200 m ahead of abutments.\nStep 3: Maintain continuous structural telemetry watch until field engineering sign-off.",
+    "escalation_contacts": "Mandatory Emergency Notification Chain: 1) Road/Bridge Maintenance Engineer-in-Charge (NHAI Project Director / PWD Executive Engineer) — IMMEDIATE CALL; 2) Local Traffic Police / Highway Patrol Control Room — IMMEDIATE DISPATCH for physical barricading & detour; 3) Emergency Services / DDMA (Dial 112) — IMMEDIATE CALL if active structural collapse risk, landslide, or falling concrete endangers public life."
   }
 ]
