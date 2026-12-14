@@ -61,7 +61,30 @@ def test_advisory_endpoints():
     assert "advisory_text" in data_adv
     assert len(data_adv["advisory_text"]) > 50
     
-    # Test chat endpoint
+    # Test chat endpoint (legacy minimal payload)
     res_chat = client.post("/api/advisory/chat", json={"message": "What is the standard for pier settlement?"})
     assert res_chat.status_code == 200
     assert "reply" in res_chat.json()
+    assert len(res_chat.json()["reply"]) > 80
+
+    # Test chat endpoint (with conversation history & telemetry context)
+    res_followup = client.post(
+        "/api/advisory/chat",
+        json={
+            "message": "could you pull that up for me?",
+            "history": [
+                {"sender": "user", "text": "What inspection protocol applies to 20 mm differential pier settlement?"},
+                {"sender": "ai", "text": res_chat.json()["reply"]},
+            ],
+            "telemetry_context": {
+                "segment_id": 450,
+                "anomaly_score": -0.42,
+                "is_damage": True,
+                "top_channels": [14, 15],
+            },
+        },
+    )
+    assert res_followup.status_code == 200
+    followup_reply = res_followup.json()["reply"]
+    assert len(followup_reply) > 100
+    assert "consult structural inspection manual for detailed tolerances" not in followup_reply
