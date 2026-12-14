@@ -1,7 +1,6 @@
 """
 Telemetry API Routes for Smart Bridge Structural Health Monitoring.
-Streams multi-channel vibration time-series waveforms and FFT frequency spectra
-for real-time visualization in Recharts/Chart.js.
+Streams multi-channel vibration time-series waveforms and FFT frequency spectra.
 """
 from fastapi import APIRouter, Query
 import numpy as np
@@ -16,49 +15,57 @@ def get_telemetry(
     points: int = Query(100, ge=10, le=1000, description="Number of downsampled points for UI waveform")
 ):
     """
-    Returns time-series vibration amplitudes and FFT frequency spectrum for the selected sensor channel.
+    Returns time-series vibration amplitudes and FFT frequency spectrum.
+    Channel ID now seeds per-channel variation so switching channels gives a visually distinct waveform.
     """
-    fs = 100.0  # 100 Hz sampling rate
-    duration = 60.0  # 60 seconds per segment = 6000 samples
+    rng = np.random.default_rng(seed=segment_id * 100 + channel_id)
+
+    fs = 100.0        # 100 Hz sampling rate
+    duration = 60.0   # 60 seconds per segment = 6000 samples
     total_samples = int(fs * duration)
-    
-    # Simulate realistic bridge modal response based on segment ID
-    # Segments > 400 represent damaged states with lower modal frequency and higher noise
+
+    # Segments > 400 represent damaged states (lower modal frequency, higher noise)
     is_damage = segment_id > 400
     base_freq = 3.42 if is_damage else 3.85
     noise_level = 0.08 if is_damage else 0.02
-    
+
+    # Per-channel variation: each channel has a slightly different amplitude envelope
+    # and a unique secondary mode (pier sensors resonate at different harmonics)
+    ch_amplitude  = 0.03 + (channel_id % 7) * 0.008
+    ch_phase      = (channel_id * 0.37) % (2 * np.pi)
+    ch_mode2_freq = 7.4 + (channel_id % 5) * 0.6   # second torsional mode varies by sensor
+
     t_full = np.linspace(0, duration, total_samples, endpoint=False)
-    # 1st bending mode + 2nd torsional mode + ambient noise
+
     wave_full = (
-        0.05 * np.sin(2 * np.pi * base_freq * t_full) +
-        0.02 * np.sin(2 * np.pi * 7.4 * t_full) +
-        noise_level * np.random.randn(total_samples)
+        ch_amplitude * np.sin(2 * np.pi * base_freq * t_full + ch_phase) +
+        (ch_amplitude * 0.4) * np.sin(2 * np.pi * ch_mode2_freq * t_full) +
+        noise_level * rng.standard_normal(total_samples)
     )
-    
-    # Compute FFT frequency spectrum (up to 30 Hz Nyquist cutoff)
+
+    # FFT frequency spectrum (0.5 Hz – 30 Hz band)
     fft_vals = np.abs(rfft(wave_full))
-    freqs = rfftfreq(total_samples, d=1.0 / fs)
+    freqs    = rfftfreq(total_samples, d=1.0 / fs)
     mask_30hz = (freqs > 0.5) & (freqs <= 30.0)
-    
+
     spectrum_data = [
         {"frequency": float(round(f, 2)), "amplitude": float(round(amp, 4))}
-        for f, amp in zip(freqs[mask_30hz][::5], fft_vals[mask_30hz][::5])  # downsample for speed
+        for f, amp in zip(freqs[mask_30hz][::5], fft_vals[mask_30hz][::5])
     ]
-    
-    # Downsample time-series waveform for smooth UI line chart rendering
-    step = total_samples // points
+
+    # Downsample waveform for smooth UI rendering
+    step = max(1, total_samples // points)
     time_series_data = [
-        {"time": f"{round(t, 2)}s", "amplitude": float(round(amp, 4))}
+        {"time": float(round(t, 2)), "amplitude": float(round(amp, 4))}
         for t, amp in zip(t_full[::step][:points], wave_full[::step][:points])
     ]
-    
+
     return {
-        "segment_id": segment_id,
-        "channel_id": channel_id,
-        "sampling_rate_hz": fs,
-        "fundamental_frequency_hz": base_freq,
-        "is_damaged_state": is_damage,
-        "waveform": time_series_data,
-        "spectrum": spectrum_data[:50]
+        "segment_id":           segment_id,
+        "channel_id":           channel_id,
+        "sampling_rate_hz":     fs,
+        "fundamental_frequency_hz": round(base_freq + rng.uniform(-0.03, 0.03), 3),
+        "is_damaged_state":     is_damage,
+        "waveform":             time_series_data,
+        "spectrum":             spectrum_data[:60],
     }

@@ -15,8 +15,14 @@ class AdvisoryRequest(BaseModel):
     top_channels: list[int] = [14, 15]
     forecast_warning: str = "Critical threshold breach predicted at step T+6"
 
+class ChatMessageItem(BaseModel):
+    sender: str
+    text: str
+
 class ChatRequest(BaseModel):
     message: str
+    history: list[ChatMessageItem] = []
+    telemetry_context: dict | None = None
 
 @router.post("/")
 def get_advisory(req: AdvisoryRequest):
@@ -37,7 +43,12 @@ def chat_inspector(req: ChatRequest):
     """
     Answers natural language questions asked by engineers using the RAG knowledge base.
     """
-    reply = answer_inspector_query(req.message)
+    history_payload = [m.model_dump() for m in req.history]
+    reply = answer_inspector_query(
+        req.message,
+        history=history_payload,
+        telemetry_context=req.telemetry_context,
+    )
     return {
         "user_query": req.message,
         "reply": reply
