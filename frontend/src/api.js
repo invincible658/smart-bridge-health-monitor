@@ -38,7 +38,11 @@ export const fetchAdvisory = async (segmentId, anomalyScore, shapSummary, topCha
   return res.data;
 };
 
-export const sendChatMessage = async (message) => {
-  const res = await axios.post(`${API_BASE}/advisory/chat`, { message });
+export const sendChatMessage = async (message, history = [], telemetryContext = null) => {
+  const res = await axios.post(`${API_BASE}/advisory/chat`, {
+    message,
+    history,
+    telemetry_context: telemetryContext
+  });
   return res.data;
 };

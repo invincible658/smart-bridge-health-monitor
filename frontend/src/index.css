@@ -1,10 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Canvas & Surfaces (Light Mode: Swiss Editorial Paper) */
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f3f6;
+  --bg-elevated: #e5e8ed;
+  --bg-inset: #ebeff4;
+
+  /* Borders (1px Swiss Architectural Gridlines) */
+  --border-subtle: #e2e6eb;
+  --border-strong: #cbd2d9;
+
+  /* Text & Ink */
+  --text-primary: #0a0c10;
+  --text-secondary: #475467;
+  --text-muted: #808c9c;
+
+  /* Semantic Signals (High Precision Swiss Accents) */
+  --signal-critical: #dc2626;
+  --signal-critical-subtle: #fef2f2;
+  --signal-critical-border: #fecaca;
+  --signal-critical-text: #991b1b;
+
+  --signal-warning: #d97706;
+  --signal-warning-subtle: #fffbeb;
+  --signal-warning-border: #fde68a;
+  --signal-warning-text: #92400e;
+
+  --signal-nominal: #059669;
+  --signal-nominal-subtle: #ecfdf5;
+  --signal-nominal-border: #a7f3d0;
+  --signal-nominal-text: #065f46;
+
+  --signal-info: #0284c7;
+  --signal-info-subtle: #f0f9ff;
+  --signal-info-border: #bae6fd;
+  --signal-info-text: #0369a1;
+
+  /* Chart Colors */
+  --chart-grid: #edf0f5;
+  --chart-axis: #808c9c;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d0d7de;
+  --chart-tooltip-text: #0a0c10;
+}
+
+.dark {
+  /* Canvas & Surfaces (Dark Mode: Industrial Cleanroom Terminal) */
+  --bg-canvas: #09090b;
+  --bg-surface: #121215;
+  --bg-subtle: #18181c;
+  --bg-elevated: #222227;
+  --bg-inset: #050506;
+
+  /* Borders */
+  --border-subtle: #27272e;
+  --border-strong: #3f3f4a;
+
+  /* Text */
+  --text-primary: #f4f4f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Semantic Signals */
+  --signal-critical: #ef4444;
+  --signal-critical-subtle: rgba(239, 68, 68, 0.12);
+  --signal-critical-border: rgba(239, 68, 68, 0.35);
+  --signal-critical-text: #fca5a5;
+
+  --signal-warning: #f59e0b;
+  --signal-warning-subtle: rgba(245, 158, 11, 0.12);
+  --signal-warning-border: rgba(245, 158, 11, 0.35);
+  --signal-warning-text: #fcd34d;
+
+  --signal-nominal: #10b981;
+  --signal-nominal-subtle: rgba(16, 185, 129, 0.12);
+  --signal-nominal-border: rgba(16, 185, 129, 0.35);
+  --signal-nominal-text: #6ee7b7;
+
+  --signal-info: #38bdf8;
+  --signal-info-subtle: rgba(56, 189, 248, 0.12);
+  --signal-info-border: rgba(56, 189, 248, 0.35);
+  --signal-info-text: #7dd3fc;
+
+  /* Chart Colors */
+  --chart-grid: #1c1c22;
+  --chart-axis: #52525e;
+  --chart-tooltip-bg: #121215;
+  --chart-tooltip-border: #27272e;
+  --chart-tooltip-text: #f4f4f7;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #020617;
-  color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Swiss typography utilities */
+.font-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Animations */
+@keyframes swiss-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.animate-swiss-pulse {
+  animation: swiss-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-terminal-blink {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+/* Minimalist scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Custom range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--signal-warning);
+  cursor: pointer;
+  margin-top: -5px;
+  border: 1px solid var(--border-strong);
+}
+
+input[type="range"]:focus {
+  outline: none;
 }
