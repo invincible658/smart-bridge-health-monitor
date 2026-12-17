@@ -46,6 +46,17 @@ def test_forecasting_endpoint():
     assert data["breach_predicted"] is True
     assert data["critical_threshold_hz"] == 3.50
 
+
+def test_forecast_evaluation_endpoint():
+    response = client.get("/api/forecast/evaluation")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["model"] == "ARIMA(1,1,0)"
+    assert data["mae_hz"] < 0.02
+    assert data["rmse_hz"] < 0.02
+    assert data["mape_percent"] < 1.0
+    assert len(data["step_breakdown"]) == 7
+
 def test_advisory_endpoints():
     # Test RAG report generation
     req_payload = {

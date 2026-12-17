@@ -27,6 +27,11 @@ export const fetchForecast = async (steps = 10, degrading = true) => {
   return res.data;
 };
 
+export const fetchForecastEvaluation = async () => {
+  const res = await axios.get(`${API_BASE}/forecast/evaluation`);
+  return res.data;
+};
+
 export const fetchAdvisory = async (segmentId, anomalyScore, shapSummary, topChannels, forecastWarning) => {
   const res = await axios.post(`${API_BASE}/advisory/`, {
     segment_id: segmentId,

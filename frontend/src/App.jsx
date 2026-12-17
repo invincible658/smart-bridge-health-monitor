@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Sun, Moon, Activity, ShieldCheck, AlertTriangle, Radio } from 'lucide-react';
+import { Sun, Moon, Activity, ShieldCheck, AlertTriangle, Radio, BarChart3, ChevronDown, ChevronUp } from 'lucide-react';
 import TelemetryChart from './components/TelemetryChart';
 import AnomalyGauge  from './components/AnomalyGauge';
 import ForecastChart from './components/ForecastChart';
 import ShapBar       from './components/ShapBar';
 import AiChat        from './components/AiChat';
+import PerformancePanel from './components/PerformancePanel';
 
 const TABS = ['Monitor', 'Telemetry', 'Forecast', 'SHAP', 'Advisory'];
 
@@ -41,6 +42,7 @@ export default function App() {
   const [viewMode,        setViewMode]        = useState('waveform'); // 'waveform' | 'fft'
   const [detectionResult, setDetectionResult] = useState(null);
   const [shapSummary,     setShapSummary]     = useState('');
+  const [showPerfEval,    setShowPerfEval]    = useState(false);
 
   // Synchronize document element class and localStorage for theme
   useEffect(() => {
@@ -215,7 +217,17 @@ export default function App() {
               statusLabel={statusLabel}
               scenarioBadge={scenarioBadge}
               isDamage={isDamage}
+              showPerfEval={showPerfEval}
+              onTogglePerfEval={() => setShowPerfEval(prev => !prev)}
             />
+
+            {/* Expandable ARIMA Performance Evaluation Panel */}
+            {showPerfEval && (
+              <PerformancePanel
+                isDark={isDark}
+                onClose={() => setShowPerfEval(false)}
+              />
+            )}
 
             {/* Two-Column Telemetry Waveform + SHAP Attribution Matrix */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -383,7 +395,7 @@ export default function App() {
 
 /* ─── Swiss Minimalist Subcomponents ────────────────────────────────────────── */
 
-function HeroStrip({ riskPct, rawScore, isCritical, isWarning, statusLabel, scenarioBadge, isDamage }) {
+function HeroStrip({ riskPct, rawScore, isCritical, isWarning, statusLabel, scenarioBadge, isDamage, showPerfEval, onTogglePerfEval }) {
   const pct = parseFloat(riskPct) || 0;
 
   const riskColorClass = isCritical
@@ -451,8 +463,23 @@ function HeroStrip({ riskPct, rawScore, isCritical, isWarning, statusLabel, scen
           </p>
         </div>
 
-        {/* Big Status Badge */}
-        <div className="ml-auto">
+        {/* Big Status Badge + Performance Evaluation Toggle Button */}
+        <div className="ml-auto flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onTogglePerfEval}
+            aria-expanded={showPerfEval}
+            className={`px-3.5 py-2.5 rounded-swiss border font-mono text-[11px] font-bold tracking-[0.08em] uppercase flex items-center gap-2 transition-all focus-visible:ring-2 focus-visible:ring-signal-info outline-none ${
+              showPerfEval
+                ? 'bg-signal-info-subtle border-signal-info text-signal-info shadow-swiss'
+                : 'bg-subtle hover:bg-elevated border-border-strong text-text-primary shadow-swiss'
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-signal-info" />
+            <span>Performance Evaluation</span>
+            {showPerfEval ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+
           <div className={`px-4 py-2.5 rounded-swiss flex items-center gap-2.5 shadow-swiss ${statusBgClass}`}>
             <span className={`w-2 h-2 rounded-full bg-white ${isCritical ? 'animate-swiss-pulse' : ''}`} />
             <span className="text-xs font-black tracking-[0.1em] uppercase">
